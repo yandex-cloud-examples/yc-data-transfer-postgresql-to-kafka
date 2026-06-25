@@ -114,6 +114,7 @@ resource "yandex_mdb_postgresql_cluster" "pg_cluster" {
 
   config {
     version = local.pg_cluster_version
+    
     resources {
       resource_preset_id = "s2.micro" # 2 vCPU, 8 GB RAM
       disk_type_id       = "network-ssd"
@@ -159,6 +160,7 @@ resource "yandex_mdb_kafka_cluster" "kf_cluster" {
     assign_public_ip = true # Required for connection from the Internet
     brokers_count    = 1
     version          = local.kf_cluster_version
+    
     kafka {
       resources {
         disk_size          = 10 # GB
@@ -190,10 +192,12 @@ resource "yandex_mdb_kafka_user" "kf_user" {
   cluster_id = yandex_mdb_kafka_cluster.kf_cluster.id
   name       = local.kf_username
   password   = local.kf_password
+  
   permission {
     topic_name = yandex_mdb_kafka_topic.kf_topic.name
     role       = "ACCESS_ROLE_CONSUMER"
   }
+  
   permission {
     topic_name = yandex_mdb_kafka_topic.kf_topic.name
     role       = "ACCESS_ROLE_PRODUCER"
