@@ -1,4 +1,4 @@
-# Infrastructure for change data capture from Yandex Managed Service for PostgreSQL and delivery to Yandex Managed Service for Apache Kafka®
+# Infrastructure for change data capture from Yandex Managed Service for PostgreSQL and delivery to Yandex Managed Service for Apache Kafka® via Data Transfer
 #
 # RU: https://yandex.cloud/ru/docs/data-transfer/tutorials/cdc-mpg
 # EN: https://yandex.cloud/en/docs/data-transfer/tutorials/cdc-mpg
@@ -165,7 +165,7 @@ resource "yandex_mdb_kafka_cluster" "kf_cluster" {
       resources {
         disk_size          = 10 # GB
         disk_type_id       = "network-ssd"
-        resource_preset_id = "s2.micro"
+        resource_preset_id = "s2.micro" # 2 vCPU, 8 GB RAM
       }
 
       kafka_config {}
